@@ -382,8 +382,8 @@ async function runExportE2eTarball(
   tag: string,
   repo: string,
 ): Promise<void> {
-  const smokeRef = `ghcr.io/awesome-os/${name}:smoke`;
-  const latestRef = `ghcr.io/awesome-os/${name}:latest`;
+  const smokeRef = `ghcr.io/dockerimages/${name}:smoke`;
+  const latestRef = `ghcr.io/dockerimages/${name}:latest`;
   const { tarName, sumName } = exportTarballMetadata(name, tag, repo);
   const workDir = tmpdir();
   const tarPath = join(workDir, tarName);
@@ -477,14 +477,14 @@ async function main(): Promise<void> {
   const mode = args.mode;
   if (mode === 'base') {
     const name = args.name;
-    const image = args.image || `ghcr.io/awesome-os/${name}:smoke`;
+    const image = args.image || `ghcr.io/dockerimages/${name}:smoke`;
     if (!name) throw new Error('--name is required for --mode base');
     runDockerSmoke(getBaseSmokeSpec(name, { platform: args.platform }), image);
     return;
   }
   if (mode === 'stack') {
     const name = args.name;
-    const image = args.image || `ghcr.io/awesome-os/${name}:smoke`;
+    const image = args.image || `ghcr.io/dockerimages/${name}:smoke`;
     if (!name) throw new Error('--name is required for --mode stack');
     runDockerSmoke(getStackSmokeSpec(name), image);
     return;
