@@ -45,11 +45,11 @@ jobs:
           platforms: linux/amd64
           load: true
           push: false
-          tags: ghcr.io/awesome-os/${{ matrix.image }}:smoke
+          tags: ghcr.io/dockerimages/${{ matrix.image }}:smoke
       - name: Smoke-test linux/amd64 container
         env:
           IMAGE_NAME: ${{ matrix.image }}
-          SMOKE_REF: ghcr.io/awesome-os/${{ matrix.image }}:smoke
+          SMOKE_REF: ghcr.io/dockerimages/${{ matrix.image }}:smoke
         run: node catalog/oci-smoke.mts --mode base --name "$IMAGE_NAME" --image "$SMOKE_REF"
       - name: Build linux/arm64 holo-node smoke image
         if: matrix.image == 'holo-node'
@@ -60,10 +60,10 @@ jobs:
           platforms: linux/arm64
           load: true
           push: false
-          tags: ghcr.io/awesome-os/holo-node:smoke-arm64
+          tags: ghcr.io/dockerimages/holo-node:smoke-arm64
       - name: Smoke-test linux/arm64 holo-node under QEMU
         if: matrix.image == 'holo-node'
-        run: node catalog/oci-smoke.mts --mode base --name holo-node --image ghcr.io/awesome-os/holo-node:smoke-arm64 --platform linux/arm64
+        run: node catalog/oci-smoke.mts --mode base --name holo-node --image ghcr.io/dockerimages/holo-node:smoke-arm64 --platform linux/arm64
       - name: Export and publish E2E OCI tarball (v11-oci-latest)
         env:
           IMAGE_NAME: ${{ matrix.image }}
@@ -77,8 +77,8 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           provenance: false
-          tags: ghcr.io/awesome-os/${{ matrix.image }}:latest
+          tags: ghcr.io/dockerimages/${{ matrix.image }}:latest
       - name: Verify published multi-arch OCI manifest list
         env:
-          LATEST_REF: ghcr.io/awesome-os/${{ matrix.image }}:latest
+          LATEST_REF: ghcr.io/dockerimages/${{ matrix.image }}:latest
         run: node catalog/oci-smoke.mts --mode verify-manifest --image "$LATEST_REF"

@@ -64,11 +64,11 @@ jobs:
           platforms: linux/amd64
           load: true
           push: false
-          tags: ghcr.io/awesome-os/${{ matrix.stack }}:smoke
+          tags: ghcr.io/dockerimages/${{ matrix.stack }}:smoke
       - name: Smoke-test linux/amd64 stack container
         env:
           STACK_NAME: ${{ matrix.stack }}
-          SMOKE_REF: ghcr.io/awesome-os/${{ matrix.stack }}:smoke
+          SMOKE_REF: ghcr.io/dockerimages/${{ matrix.stack }}:smoke
         run: node catalog/oci-smoke.mts --mode stack --name "$STACK_NAME" --image "$SMOKE_REF"
       - name: Build & push multi-arch OCI manifest
         uses: docker/build-push-action@v7
@@ -78,8 +78,8 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           provenance: false
-          tags: ghcr.io/awesome-os/${{ matrix.stack }}:latest
+          tags: ghcr.io/dockerimages/${{ matrix.stack }}:latest
       - name: Verify published multi-arch OCI manifest list
         env:
-          LATEST_REF: ghcr.io/awesome-os/${{ matrix.stack }}:latest
+          LATEST_REF: ghcr.io/dockerimages/${{ matrix.stack }}:latest
         run: node catalog/oci-smoke.mts --mode verify-manifest --image "$LATEST_REF"
