@@ -68,7 +68,7 @@ jobs:
         env:
           IMAGE_NAME: ${{ matrix.image }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node catalog/oci-smoke.mts --mode export-e2e --name "$IMAGE_NAME" --tag v11-oci-latest --repo awesome-os/dockerimages
+        run: node catalog/oci-smoke.mts --mode export-e2e --name "$IMAGE_NAME" --tag v11-oci-latest --repo dockerimages/awesome-os
       - name: Build & push multi-arch OCI manifest
         uses: docker/build-push-action@v7
         with:
